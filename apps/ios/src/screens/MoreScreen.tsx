@@ -1,12 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import type { Settings } from '@directly/core';
 
 import { clearDiagnostics, clock, reportLines, useDiagnostics } from '../lib/diagnostics';
+import { Glass } from '../components/Glass';
+import { SettingsSwitch } from '../components/SettingsSwitch';
 import { useColors, type Palette, radius, spacing } from '../theme';
 
 type Props = {
+  bottomInset?: number;
   settings: Settings;
   username: string | null;
   /** Whether a session exists in the web view — not the same as knowing the name. */
@@ -31,6 +34,7 @@ type Props = {
 };
 
 export function MoreScreen({
+  bottomInset = 110,
   settings,
   username,
   signedIn,
@@ -49,6 +53,12 @@ export function MoreScreen({
 }: Props) {
   const colors = useColors();
   const styles = makeStyles(colors);
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale > 1.6;
+  const ripple = Platform.OS === 'android' ? { color: colors.accentSoft } : undefined;
+  const focusAction = <Pressable android_ripple={ripple} accessibilityRole="button" accessibilityLabel="Focus controls" onPress={onOpenFocus} style={[styles.button, Platform.OS === 'ios' && styles.glassButton]}>
+    <Text style={[styles.buttonText, Platform.OS === 'ios' && { color: colors.text }]}>Focus controls</Text>
+  </Pressable>;
   const [copied, setCopied] = useState(false);
   // Recorded whether or not the switch is on, so turning it on after something
   // went wrong still shows what led there; the switch decides what is shown.
@@ -109,20 +119,18 @@ export function MoreScreen({
   }, [report]);
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.root} contentContainerStyle={[styles.content, { paddingBottom: bottomInset + spacing.lg }]}>
       <Text accessibilityRole="header" style={styles.title}>More</Text>
       <Text style={styles.subtitle}>What this app is allowed to do.</Text>
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Focus</Text>
         <Text style={styles.note}>Feed, Explore, and endless Reels are always blocked.</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Focus controls" onPress={onOpenFocus} style={styles.button}>
-          <Text style={styles.buttonText}>Focus controls</Text>
-        </Pressable>
+        {Platform.OS === 'ios' ? <Glass isInteractive cornerRadius={24} style={styles.glassAction}>{focusAction}</Glass> : focusAction}
       </View>
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Alerts</Text>
-        <View style={styles.row}>
+        <View style={[styles.row, stacked && styles.stackedRow]}>
           <View style={styles.rowText}>
             <Text style={styles.rowTitle}>New messages</Text>
             <Text style={styles.note}>
@@ -131,14 +139,12 @@ export function MoreScreen({
                 : 'A banner while Directly is open. Instagram’s push cannot reach a web view, and there is no server here to forward it.'}
             </Text>
           </View>
-          <Switch
+          <SettingsSwitch
+            style={stacked ? styles.stackedSwitch : undefined}
             accessibilityLabel="New message alerts"
             value={alerts}
             disabled={alertsBlocked}
             onValueChange={onAlertsChange}
-            trackColor={{ false: '#2a2a33', true: colors.accentSoft }}
-            thumbColor={alerts ? colors.accent : '#7a7a86'}
-            ios_backgroundColor="#2a2a33"
           />
         </View>
       </View>
@@ -146,10 +152,10 @@ export function MoreScreen({
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Preferences</Text>
         <Text style={styles.note}>Appearance follows your device’s light or dark setting.</Text>
-        <View style={styles.row}><View style={styles.rowText}><Text style={styles.rowTitle}>Explain redirects</Text><Text style={styles.note}>Explain when a blocked page returns to Chats.</Text></View>
-          <Switch accessibilityLabel="Explain redirects" value={settings.showBlockToast} onValueChange={(value) => onChange({ ...settings, showBlockToast: value })} /></View>
-        <View style={styles.row}><View style={styles.rowText}><Text style={styles.rowTitle}>Debug logging</Text><Text style={styles.note}>Local diagnostics only. Nothing leaves the phone.</Text></View>
-          <Switch accessibilityLabel="Debug logging" value={settings.debug} onValueChange={(value) => onChange({ ...settings, debug: value })} /></View>
+        <View style={[styles.row, stacked && styles.stackedRow]}><View style={styles.rowText}><Text style={styles.rowTitle}>Explain redirects</Text><Text style={styles.note}>Explain when a blocked page returns to Chats.</Text></View>
+          <SettingsSwitch style={stacked ? styles.stackedSwitch : undefined} accessibilityLabel="Explain redirects" value={settings.showBlockToast} onValueChange={(value) => onChange({ ...settings, showBlockToast: value })} /></View>
+        <View style={[styles.row, stacked && styles.stackedRow]}><View style={styles.rowText}><Text style={styles.rowTitle}>Debug logging</Text><Text style={styles.note}>Local diagnostics only. Nothing leaves the phone.</Text></View>
+          <SettingsSwitch style={stacked ? styles.stackedSwitch : undefined} accessibilityLabel="Debug logging" value={settings.debug} onValueChange={(value) => onChange({ ...settings, debug: value })} /></View>
       </View>
 
       <View style={styles.card}>
@@ -160,19 +166,19 @@ export function MoreScreen({
         <Text style={styles.note}>
           {signedIn
             ? 'You are signed in inside this app’s own web view. Directly never sees your password, your cookies or your messages.'
-            : 'Sign in on the DMs tab. The session lives in this app’s own web view — Directly never sees your password, your cookies or your messages.'}
+            : 'Sign in on the Chats tab. The session lives in this app’s own web view — Directly never sees your password, your cookies or your messages.'}
         </Text>
         {signedIn ? (
           <>
             <View style={styles.buttons}>
-              <Pressable
+              <Pressable android_ripple={ripple}
                 accessibilityRole="button"
                 onPress={onOpenProfile}
                 style={({ pressed }) => [styles.button, pressed && styles.pressed]}
               >
                 <Text style={styles.buttonText}>View profile</Text>
               </Pressable>
-              <Pressable
+              <Pressable android_ripple={ripple}
                 accessibilityRole="button"
                 accessibilityHint="Opens Instagram’s own account menu"
                 onPress={onSwitchAccount}
@@ -185,12 +191,12 @@ export function MoreScreen({
               One session lives in this web view, so a second account is switched with Instagram’s own
               menu. Directly never stores a second login.
             </Text>
-            <Pressable
+            <Pressable android_ripple={ripple}
               accessibilityRole="button"
               onPress={onSignOut}
               style={({ pressed }) => [styles.button, styles.buttonGhost, styles.signOut, pressed && styles.pressed]}
             >
-              <Text style={[styles.buttonText, styles.buttonGhostText]}>Sign out</Text>
+              <Text style={[styles.buttonText, { color: colors.danger }]}>Sign out</Text>
             </Pressable>
           </>
         ) : null}
@@ -226,7 +232,7 @@ export function MoreScreen({
             )}
           </View>
           <View style={styles.buttons}>
-            <Pressable
+            <Pressable android_ripple={ripple}
               accessibilityRole="button"
               accessibilityLabel="Copy diagnostics"
               onPress={() => void copyReport()}
@@ -235,7 +241,7 @@ export function MoreScreen({
               <Text style={styles.buttonText}>{copied ? 'Copied' : 'Copy diagnostics'}</Text>
             </Pressable>
             {diagnostics.length > 0 ? (
-              <Pressable
+              <Pressable android_ripple={ripple}
                 accessibilityRole="button"
                 onPress={clearDiagnostics}
                 style={({ pressed }) => [styles.button, styles.buttonGhost, pressed && styles.pressed]}
@@ -257,10 +263,10 @@ export function MoreScreen({
       </View>
 
       <View style={styles.buttons}>
-        <Pressable accessibilityRole="link" style={styles.button} onPress={() => void Linking.openURL('https://suhaankansra.github.io/directly/help.html')}><Text style={styles.buttonText}>Help</Text></Pressable>
-        <Pressable accessibilityRole="link" style={styles.button} onPress={() => void Linking.openURL('https://suhaankansra.github.io/directly/privacy.html')}><Text style={styles.buttonText}>Privacy policy</Text></Pressable>
+        <Pressable android_ripple={ripple} accessibilityRole="link" style={styles.button} onPress={() => void Linking.openURL('https://suhaankansra.github.io/directly/help.html')}><Text style={styles.buttonText}>Help</Text></Pressable>
+        <Pressable android_ripple={ripple} accessibilityRole="link" style={styles.button} onPress={() => void Linking.openURL('https://suhaankansra.github.io/directly/privacy.html')}><Text style={styles.buttonText}>Privacy policy</Text></Pressable>
       </View>
-      <Pressable onPress={onVersionTap} hitSlop={12} style={styles.versionTarget}>
+      <Pressable android_ripple={ripple} onPress={onVersionTap} hitSlop={12} style={styles.versionTarget}>
         <Text style={styles.version}>Directly {version}</Text>
         {easterEgg ? (
           <Text style={styles.easterEgg}>No feed down here either.</Text>
@@ -272,50 +278,47 @@ export function MoreScreen({
 
 const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: spacing.lg, paddingBottom: 130, gap: spacing.md },
-  title: { color: colors.text, fontSize: 30, fontWeight: '700', letterSpacing: -0.6 },
-  subtitle: { color: colors.muted, fontSize: 13, marginTop: -spacing.sm },
+  content: { padding: Platform.OS === 'ios' ? 20 : 16, gap: Platform.OS === 'ios' ? 24 : 16 },
+  title: { color: colors.text, fontSize: Platform.OS === 'ios' ? 34 : 28, fontWeight: Platform.OS === 'ios' ? '700' : '400', letterSpacing: Platform.OS === 'ios' ? -0.6 : 0 },
+  subtitle: { color: colors.muted, fontSize: 14, marginTop: -spacing.sm },
   card: {
-    // Glass surface: translucent fill, bright rim, soft cast shadow.
     backgroundColor: colors.surfaceRaised,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255,255,255,0.14)',
-    padding: spacing.md,
-    shadowColor: '#000',
-    shadowOpacity: 0.35,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 6,
+    borderRadius: Platform.OS === 'ios' ? 12 : 20,
+    padding: 16,
   },
   cardTitle: {
-    color: colors.muted,
-    fontSize: 11,
+    color: Platform.OS === 'ios' ? colors.muted : colors.accentText,
+    fontSize: Platform.OS === 'ios' ? 13 : 14,
     fontWeight: '700',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
+    letterSpacing: Platform.OS === 'ios' ? 0.3 : 0,
+    textTransform: Platform.OS === 'ios' ? 'uppercase' : 'none',
     marginBottom: spacing.sm,
   },
   account: { color: colors.text, fontSize: 17, fontWeight: '600', marginBottom: 4 },
-  note: { color: colors.muted, fontSize: 12.5, lineHeight: 18 },
+  note: { color: colors.muted, fontSize: 14, lineHeight: 21 },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.md },
   accountNote: { marginTop: spacing.sm },
   signOut: { alignSelf: 'flex-start', marginTop: spacing.sm },
   button: {
     backgroundColor: colors.accent,
-    borderRadius: radius.md,
+    borderRadius: Platform.OS === 'ios' ? 12 : 24,
+    minHeight: Platform.OS === 'ios' ? 44 : 48,
     paddingVertical: 10,
     paddingHorizontal: 14,
     alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
   },
   buttonGhost: { backgroundColor: 'transparent', borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
-  buttonText: { color: '#fff', fontWeight: '600', fontSize: 13.5 },
+  glassAction: { alignSelf: 'flex-start' },
+  glassButton: { backgroundColor: 'transparent', minHeight: 48, justifyContent: 'center', paddingHorizontal: 18 },
+  buttonText: { color: '#fff', fontWeight: '600', fontSize: Platform.OS === 'ios' ? 16 : 14 },
   buttonGhostText: { color: colors.text },
   pressed: { opacity: 0.75 },
   logIntro: { marginTop: spacing.sm },
   log: {
     marginTop: spacing.sm,
-    backgroundColor: 'rgba(0,0,0,0.28)',
+    backgroundColor: colors.bg,
     borderRadius: radius.sm,
     paddingVertical: spacing.sm,
     paddingHorizontal: 10,
@@ -325,9 +328,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   logTime: { color: colors.muted },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: 10 },
   rowDivided: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
-  rowText: { flex: 1, gap: 2 },
-  rowTitle: { color: colors.text, fontSize: 14.5, fontWeight: '600' },
-  versionTarget: { alignItems: 'center', marginTop: spacing.sm },
+  stackedRow: { flexDirection: 'column', alignItems: 'stretch' },
+  stackedSwitch: { alignSelf: 'flex-start' },
+  rowText: { flexGrow: 1, flexShrink: 1, gap: 4 },
+  rowTitle: { color: colors.text, fontSize: Platform.OS === 'ios' ? 17 : 16, fontWeight: Platform.OS === 'ios' ? '400' : '500' },
+  versionTarget: { alignItems: 'center', justifyContent: 'center', minHeight: 48, marginTop: spacing.sm },
   version: { color: colors.muted, fontSize: 11.5, textAlign: 'center' },
   easterEgg: { color: colors.accent, fontSize: 11.5, textAlign: 'center', marginTop: 2 },
 });

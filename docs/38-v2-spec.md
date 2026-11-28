@@ -144,3 +144,75 @@ follow-up: simulator tooling is unavailable in this environment. Sheet dismissal
 return to Stories, persisted switches after relaunch and the existing same-URL
 story boundary remain device acceptance checks. No commit or publication was
 performed.
+
+## Liquid Glass controls — 22 November 2026
+
+The iOS tab capsule now contains its controls inside the native GlassView, with
+interactive material enabled, rather than using an isolated glass background.
+Focus controls in More, Story settings and the Focus sheet’s Done action also
+use interactive glass on eligible iOS builds. Content cards remain ordinary
+surfaces; Android retains its tonal controls and navigation.
+
+The shared Glass component forwards native view properties, follows system
+appearance and keeps Reduce Transparency/Increase Contrast fallbacks live.
+Failed accessibility reads leave the opaque fallback in place. The unused
+intensity prop was removed from navigation and loading: native glass uses the
+supported regular material, not a numeric blur-strength control.
+The fallback background and border remain opaque even when callers request a
+transparent control style.
+
+The implementation uses the already-installed expo-glass-effect 58.0.5 and its
+[SDK 58 API](https://docs.expo.dev/versions/v58.0.0/sdk/glass-effect/), including
+both availability checks and isInteractive. No package or native configuration
+changes were needed. An app binary built without the glass module needs a native
+rebuild; unsupported OS/builds keep the fallback.
+
+Validation: all 211 core tests and workspace/native type checks pass. Both iOS
+and Android production JavaScript/Hermes exports pass. These checks do not verify native
+rendering, touch feedback, screen-reader focus or live accessibility changes;
+those still need supported iOS hardware and fallback-device acceptance. No new
+native binary, commit or release was produced for this change.
+
+## Platform presentation follow-up — 24 November 2026
+
+The native hosts now use distinct platform presentation while sharing the same
+features and settings:
+
+- iOS: 34-point large screen titles, inset grouped settings, restrained separators,
+  accent selection and the existing Liquid Glass navigation/actions. Switches keep
+  their native thumb and off-state appearance instead of custom thumb colors.
+- Android: separate light/dark tonal palettes, title-case section labels, rounded
+  actions with ripple feedback, and a compact indicator behind the selected tab
+  icon. The large-window rail keeps its indicator within each item. Navigation
+  fills the bottom system inset rather than leaving an unpainted gap.
+- Focus: Android retains a bounded-width bottom sheet with scrim and handle on
+  ordinary windows. Short windows or large text use a full-width/full-screen
+  treatment without the handle or scrim action; iOS similarly uses a full-screen
+  modal when a page sheet would be cramped. Done and system dismissal still close
+  the sheet; changes apply immediately.
+- Accessibility/layout: larger text stacks switch rows; custom actions have at
+  least 44-point iOS / 48-dp Android target heights. More and Stories reserve the
+  measured navigation height, and the WebView stops reserving bottom navigation
+  space when the Android rail or keyboard is active. Status bar style follows
+  system appearance independently of palette color values.
+
+Source changes are limited to the native App shell, theme, TabBar, More, Stories,
+FocusControls and the shared SettingsSwitch wrapper, on top of the preceding
+Liquid Glass work. Shared routes, injected page code, account actions, settings
+persistence and the single mounted WebView remain in place. No dependency was
+added. These React Native controls are not represented as stock Material 3
+components or verified SF Symbols.
+
+Validation: 211 core tests, workspace/native type checks and diff checks pass.
+Static body/secondary/accent text against settings surfaces and white text on
+filled buttons meet at least 4.5:1 in all four platform/appearance palettes.
+This calculation does not verify contrast over live glass content.
+Both iOS and Android production JavaScript/Hermes exports pass. Native device
+acceptance remains separate: device screenshots, screen readers, system gestures and native glass
+rendering still need on-device checks. No native binary, commit, push or release
+was produced for this follow-up.
+
+Platform references: [Apple materials](https://developer.apple.com/design/human-interface-guidelines/materials),
+[Android navigation](https://developer.android.com/develop/ui/compose/components/navigation-bar),
+[React Native Switch](https://reactnative.dev/docs/switch) and
+[Modal](https://reactnative.dev/docs/modal).

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler, Keyboard, Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { BackHandler, Keyboard, Platform, StyleSheet, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -56,6 +56,7 @@ const TAB_FAILED: Partial<Record<TabId, string>> = {
 
 function Shell() {
   const colors = useColors();
+  const lightAppearance = useColorScheme() === 'light';
   const styles = makeStyles(colors);
   const { width: windowWidth, fontScale } = useWindowDimensions();
   const rail = Platform.OS === 'android' && windowWidth >= 840 && fontScale <= 1.4;
@@ -352,7 +353,7 @@ function Shell() {
     // "starting up" screen before the first one.
     return (
       <View style={styles.boot}>
-        <StatusBar style={colors.bg === '#f5f5fa' ? 'dark' : 'light'} />
+        <StatusBar style={lightAppearance ? 'dark' : 'light'} />
         <LoadingSurface visible />
       </View>
     );
@@ -360,7 +361,7 @@ function Shell() {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <StatusBar style={colors.bg === '#f5f5fa' ? 'dark' : 'light'} />
+      <StatusBar style={lightAppearance ? 'dark' : 'light'} />
       <View style={[styles.body, rail && { marginLeft: 88 }]}>
         <View pointerEvents={moreOpen || storiesOpen ? 'none' : 'auto'} accessibilityElementsHidden={moreOpen || storiesOpen} importantForAccessibility={moreOpen || storiesOpen ? 'no-hide-descendants' : 'auto'}
           style={[styles.webLayer, (moreOpen || storiesOpen) && styles.hidden, ((path.startsWith('/direct/') && path !== '/direct/inbox') || storyUserForPath(path)) && !keyboardOpen && !rail && { marginBottom: navHeight }]}>
@@ -376,17 +377,18 @@ function Shell() {
             onStoryRequest={openStory}
             storyUser={storyUser}
             storyUsers={storyUsers}
-            bottomInset={navHeight}
+            bottomInset={rail || keyboardOpen ? 0 : navHeight}
             onLoadingChange={() => undefined}
             navigateTarget={target}
           />
         </View>
 
-        {storiesOpen && <View style={styles.moreLayer}><StoriesScreen stories={stories} enabled={settings.allowStories} autoAdvance={settings.storiesAutoAdvance}
+        {storiesOpen && <View style={styles.moreLayer}><StoriesScreen bottomInset={rail ? insets.bottom : navHeight} stories={stories} enabled={settings.allowStories} autoAdvance={settings.storiesAutoAdvance}
           onOpen={openStory} onSettings={() => setFocusOpen(true)} /></View>}
         {moreOpen ? (
           <View style={styles.moreLayer}>
             <MoreScreen
+              bottomInset={rail ? insets.bottom : navHeight}
               settings={settings}
               username={username}
               signedIn={signedIn}

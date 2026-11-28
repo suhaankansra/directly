@@ -19,8 +19,8 @@ const IOS = Platform.OS === 'ios';
  * in the platform's own language — a layered, translucent sheet on iOS, a plain
  * Material surface with a single accent indicator on Android.
  *
- * Dependency-free on purpose, like Glass: a native blur cannot sample a WebView
- * on Android, so the material is built from translucent views instead.
+ * iOS uses the shared native glass material where available. Android keeps an
+ * opaque surface and progress indicator.
  */
 export function LoadingSurface({ visible }: Props) {
   const colors = useColors();
@@ -109,7 +109,7 @@ export function LoadingSurface({ visible }: Props) {
     >
       {IOS ? (
         <View style={styles.card}>
-          <Glass intensity={22} cornerRadius={28} style={styles.glass}>
+          <Glass cornerRadius={28} style={styles.glass}>
             <Animated.View style={[styles.sweep, { transform: [{ translateX: sweepX }] }]} pointerEvents="none" />
             <Animated.View
               style={[styles.mark, { transform: [{ scale: markScale }], opacity: markOpacity }]}
