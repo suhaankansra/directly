@@ -35,5 +35,6 @@
         "@directly/core"
       ]
     }
-  }
+  },
+  "license": "MIT"
 }

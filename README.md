@@ -3,6 +3,10 @@
 Instagram, DMs only. The app opens straight into your messages and removes the feed, Reels and
 Explore — you can still watch the one reel a friend sent you, and then you stop.
 
+**Free, open-source beta (MIT).** Directly currently has no subscription or paywall. Signed-in DM
+flows and story-viewer boundaries still need device acceptance testing; see
+[the current verification status](docs/38-v2-spec.md) before relying on the beta.
+
 Two surfaces, one shared core:
 
 - **Native app** (`apps/ios`) — an Expo/React Native shell for iOS and Android. Each platform shows
@@ -25,7 +29,7 @@ Node 20+ and pnpm 10+ (`packageManager` in the root manifest is pnpm 12).
 ```bash
 pnpm install
 pnpm build          # core → extension → web
-pnpm test           # 205 unit tests (routes, guard, stories, reel lock, cleanup, protocol)
+pnpm test           # 211 unit tests (routes, guard, stories, reel lock, cleanup, protocol)
 pnpm typecheck      # core, extension, web
 ```
 
@@ -177,3 +181,14 @@ A native rebuild is required after adding `expo-glass-effect`.
 transitions, glass rendering, platform sheet/switch fidelity, accessibility and
 signed-in DM/reel regressions have not been verified in this working tree.
 See [the Phase 1 report](docs/38-v2-spec.md) for evidence and exact checks.
+
+## License
+
+Directly is licensed under the [MIT License](LICENSE). Third-party dependencies,
+trademarks, and Instagram content retain their respective rights and licenses.
+
+## Browser beta builds
+
+Run `pnpm --filter @directly/extension package:beta` to build and zip Chromium,
+Firefox, and Safari bundles. See [extension installation instructions](apps/extension/README.md)
+for temporary installation, Safari packaging, and the remaining verification limits.

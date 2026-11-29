@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "package:beta": "node scripts/package-beta.mjs",
+    "package:safari": "node scripts/package-safari.mjs"
   },
   "dependencies": {
     "@directly/core": "workspace:*"
@@ -13,5 +15,6 @@
   "devDependencies": {
     "@types/chrome": "^0.0.287",
     "esbuild": "^0.25.0"
-  }
+  },
+  "license": "MIT"
 }

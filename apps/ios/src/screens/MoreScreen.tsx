@@ -26,6 +26,7 @@ type Props = {
   onAlertsChange: (next: boolean) => void;
   onChange: (next: Settings) => void;
   onOpenFocus: () => void;
+  onReplayIntro: () => void;
   onOpenProfile: () => void;
   /** Opens Instagram's own account menu — the only switcher that exists here. */
   onSwitchAccount: () => void;
@@ -46,6 +47,7 @@ export function MoreScreen({
   onAlertsChange,
   onChange,
   onOpenFocus,
+  onReplayIntro,
   onOpenProfile,
   onSwitchAccount,
   onSignOut,
@@ -263,6 +265,7 @@ export function MoreScreen({
       </View>
 
       <View style={styles.buttons}>
+        <Pressable android_ripple={ripple} accessibilityRole="button" style={[styles.button, styles.buttonGhost]} onPress={onReplayIntro}><Text style={[styles.buttonText, styles.buttonGhostText]}>Replay intro</Text></Pressable>
         <Pressable android_ripple={ripple} accessibilityRole="link" style={styles.button} onPress={() => void Linking.openURL('https://suhaankansra.github.io/directly/help.html')}><Text style={styles.buttonText}>Help</Text></Pressable>
         <Pressable android_ripple={ripple} accessibilityRole="link" style={styles.button} onPress={() => void Linking.openURL('https://suhaankansra.github.io/directly/privacy.html')}><Text style={styles.buttonText}>Privacy policy</Text></Pressable>
       </View>

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler, Keyboard, Platform, StyleSheet, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
+import { BackHandler, Keyboard, Modal, Platform, StyleSheet, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -22,6 +22,7 @@ import { TabBar } from './src/components/TabBar';
 import { StoriesScreen } from './src/screens/StoriesScreen';
 import { MoreScreen } from './src/screens/MoreScreen';
 import { FocusControls } from './src/screens/FocusControls';
+import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { logEvent } from './src/lib/diagnostics';
 import {
   alertPermission,
@@ -33,9 +34,11 @@ import {
 } from './src/lib/notifications';
 import {
   loadAlerts,
+  loadOnboarding,
   loadSettings,
   loadUsername,
   saveAlerts,
+  saveOnboarding,
   saveSettings,
   saveUsername,
 } from './src/lib/settings';
@@ -65,6 +68,8 @@ function Shell() {
 
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [settingsReady, setSettingsReady] = useState(false);
+  const [onboardingOpen, setOnboardingOpen] = useState(false);
+  const [appStarted, setAppStarted] = useState(false);
   const [tab, setTab] = useState<TabId | null>('inbox');
   const [path, setPath] = useState<string>(INBOX_PATH);
   const [username, setUsername] = useState<string | null>(null);
@@ -114,8 +119,8 @@ function Shell() {
 
   useEffect(() => {
     let cancelled = false;
-    void Promise.all([loadSettings(), loadUsername(), loadAlerts(), alertPermission()]).then(
-      ([loaded, remembered, alertsOn, permission]) => {
+    void Promise.all([loadSettings(), loadUsername(), loadAlerts(), alertPermission(), loadOnboarding()]).then(
+      ([loaded, remembered, alertsOn, permission, welcome]) => {
         if (cancelled) return;
         setSettings(loaded);
         // Only fills the gap until the page reports the account again; a page
@@ -125,7 +130,9 @@ function Shell() {
         alertsRef.current = alertsOn;
         // "Denied" outlives the switch: the OS will not prompt again, so the
         // screen says that instead of toggling on and silently doing nothing.
-        setAlertsBlocked(alertsOn && permission === 'denied');
+        setAlertsBlocked(permission === 'denied');
+        setOnboardingOpen(welcome);
+        setAppStarted(!welcome);
         setSettingsReady(true);
       },
     );
@@ -147,7 +154,7 @@ function Shell() {
     // Ask for alerts only once there is a session to alert about, and only once:
     // a refusal is remembered by the OS, so re-asking every launch achieves
     // nothing except irritation.
-    if (!signedIn || askedForAlerts.current || !alertsRef.current) return;
+    if (!appStarted || onboardingOpen || !signedIn || askedForAlerts.current || !alertsRef.current) return;
     askedForAlerts.current = true;
     void ensureNotificationPermission().then((granted) => {
       if (granted) return;
@@ -158,7 +165,18 @@ function Shell() {
       setAlertsBlocked(true);
       void saveAlerts(false).then((saved) => { if (!saved) setToast('Alerts changed for this session, but couldn’t be saved.'); });
     });
-  }, [signedIn]);
+  }, [signedIn, onboardingOpen, appStarted]);
+
+  const finishOnboarding = useCallback(async (alertsOn: boolean) => {
+    const [alertsSaved, welcomeSaved] = await Promise.all([saveAlerts(alertsOn), saveOnboarding()]);
+    setAlerts(alertsOn);
+    alertsRef.current = alertsOn;
+    if (!alertsOn) void clearAlerts();
+    else void setUnreadBadge(unreadRef.current);
+    setOnboardingOpen(false);
+    setAppStarted(true);
+    if (!alertsSaved || !welcomeSaved) setToast('Welcome finished for this session, but preferences couldn’t be saved.');
+  }, []);
 
   const updateAlerts = useCallback((next: boolean) => {
     if (!next) {
@@ -359,6 +377,10 @@ function Shell() {
     );
   }
 
+  // A fresh install sees the explanation before Instagram or an OS prompt.
+  // Replays below are a modal, preserving the existing WebView and conversation.
+  if (!appStarted) return <OnboardingScreen alertsEnabled={alerts} alertsBlocked={alertsBlocked} onFinish={finishOnboarding} />;
+
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <StatusBar style={lightAppearance ? 'dark' : 'light'} />
@@ -401,6 +423,7 @@ function Shell() {
               onSwitchAccount={switchAccount}
               onChange={updateSettings}
               onOpenFocus={() => setFocusOpen(true)}
+              onReplayIntro={() => setOnboardingOpen(true)}
               onOpenProfile={() => {
                 setMoreOpen(false);
                 setTab('profile');
@@ -422,6 +445,9 @@ function Shell() {
 
       {!keyboardOpen && <TabBar active={tab} onSelect={selectTab} bottomInset={insets.bottom} onHeight={setNavHeight} unread={unread} />}
       <FocusControls visible={focusOpen} settings={settings} onChange={updateSettings} onClose={() => setFocusOpen(false)} />
+      {onboardingOpen && <Modal visible presentationStyle="fullScreen" animationType="none" onRequestClose={() => setOnboardingOpen(false)}>
+        <OnboardingScreen alertsEnabled={alerts} alertsBlocked={alertsBlocked} onFinish={finishOnboarding} onClose={() => setOnboardingOpen(false)} />
+      </Modal>}
     </View>
   );
 }

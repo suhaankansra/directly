@@ -5,6 +5,10 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEFAULT_SETTINGS, mergeSettings, type Settings } from '@directly/core';
+import { completeOnboarding, needsOnboarding } from './onboarding';
+
+export const loadOnboarding = () => needsOnboarding(AsyncStorage);
+export const saveOnboarding = () => completeOnboarding(AsyncStorage);
 
 const KEY = 'directly.settings.v1';
 
