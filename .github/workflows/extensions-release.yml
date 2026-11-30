@@ -26,6 +26,7 @@ jobs:
       - name: Check shared logic and extension types
         run: |
           pnpm test
+          pnpm build:core
           pnpm --filter @directly/extension typecheck
       - name: Package browser resources
         run: pnpm --filter @directly/extension package:release
