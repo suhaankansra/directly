@@ -7,7 +7,9 @@
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "package:beta": "node scripts/package-beta.mjs",
-    "package:safari": "node scripts/package-safari.mjs"
+    "package:safari": "node scripts/package-safari.mjs",
+    "package:release": "node scripts/package-release.mjs",
+    "build:safari:macos": "node scripts/build-safari-macos.mjs"
   },
   "dependencies": {
     "@directly/core": "workspace:*"

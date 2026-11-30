@@ -1,0 +1,60 @@
+name: Browser extension release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extensions-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check shared logic and extension types
+        run: |
+          pnpm test
+          pnpm --filter @directly/extension typecheck
+      - name: Package browser resources
+        run: pnpm --filter @directly/extension package:release
+      - name: Check extension behavior
+        run: node tools/test-phase1-extension.mjs
+      - name: Build Safari Mac app and Xcode project
+        run: pnpm --filter @directly/extension build:safari:macos
+      - name: Generate checksums
+        working-directory: apps/extension/dist/release
+        run: shasum -a 256 *.zip INSTALL.md LICENSE > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-extensions
+          path: apps/extension/dist/release/*
+          if-no-files-found: error
+      - name: Publish versioned browser release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./apps/extension/package.json').version")
+          TAG="extensions-v${VERSION}"
+          NOTES="docs/releases/${TAG}.md"
+          test -f "$NOTES"
+          # Versioned releases are immutable: bump the package version for a new release.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Bump the extension version before publishing again."
+            exit 1
+          fi
+          gh release create "$TAG" apps/extension/dist/release/* \
+            --target "$GITHUB_SHA" --title "Directly browser extensions ${VERSION}" \
+            --notes-file "$NOTES" --latest=false

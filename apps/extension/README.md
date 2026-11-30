@@ -1,7 +1,7 @@
-# Directly browser beta
+# Directly browser extensions
 
-Free, open-source software under the repository's MIT license. These are rough,
-unsigned developer builds, not published store releases. They share the route
+Free, open-source software under the repository's MIT license. These are unsigned
+GitHub release builds, not published browser-store releases. They share the route
 protection, Stories controls, and Focus settings in `packages/core`.
 
 ## Build all three
@@ -60,3 +60,25 @@ Focus settings, and opening/exiting an allowed Story. Never share credentials or
 message contents in bug reports. Passing automated tests does not verify live
 Instagram markup or Safari's native wrapper. Disable the extension if the inbox
 becomes unusable. Do not install multiple copies in the same browser profile.
+
+## Versioned GitHub releases
+
+Run `pnpm --filter @directly/extension package:release` for versioned Chromium,
+Firefox, and Safari resource ZIPs, installation instructions, MIT license, and
+SHA-256 checksums in `dist/release`. Firefox's ZIP is explicitly unsigned and
+still uses temporary installation as described above.
+
+On a Mac with full Xcode, then run
+`pnpm --filter @directly/extension build:safari:macos` to build the universal
+Intel/Apple Silicon Safari host app and export its Xcode project.
+
+`directly-safari-macos-unsigned.zip` contains the actual Mac app with an embedded
+extension. It is unsigned and not notarized. For development, enable Safari's
+Allow Unsigned Extensions setting. macOS may block a downloaded unsigned app;
+the supplied Xcode project lets you build and sign it with your own team.
+The Mac app is not an iPhone app. For iPhone, use `package:safari` and sign the
+generated iOS app in Xcode. No Apple or Mozilla signing credentials are included.
+
+The Browser extension release workflow builds and checks these packages before
+publishing a separate versioned release. Live Instagram acceptance checks remain
+necessary; a GitHub release does not imply browser-store approval.
