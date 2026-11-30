@@ -12,7 +12,7 @@
   <body>
     <header class="site-header">
       <div class="wrap nav">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Directly</a>
+        <a class="brand" href="index.html"><img src="assets/icon-192.png" width="28" height="28" alt="" style="border-radius:8px"> Directly</a>
         <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
         <nav class="nav-links" id="nav-links" aria-label="Main">
           <a href="features.html">Features</a>
@@ -29,8 +29,7 @@
           <h1 style="font-size: clamp(1.8rem, 4.5vw, 2.6rem)">Help &amp; install</h1>
           <p class="lede">
             Native APK and iOS builds are available from the rolling GitHub release. The iOS build is
-            unsigned and needs signing with your Apple development team. Browser extensions can be
-            built from source. These downloads predate the current five-tab source update.
+            unsigned and needs signing with your Apple development team. Browser extension 0.1.0 packages are available on GitHub. Mobile downloads are earlier builds and may lag behind the current source.
           </p>
         </div>
       </section>
@@ -40,10 +39,10 @@
           <h2>Chrome, Edge, Brave, Arc</h2>
           <p>Loads as an unpacked extension. It survives restarts; Chrome may ask once to confirm.</p>
           <ol>
-            <li>Download or clone this project, install pnpm, then run <code>pnpm install</code> and <code>pnpm build</code>.</li>
+            <li>Download and extract <a href="https://github.com/suhaankansra/directly/releases/download/extensions-v0.1.0/directly-chromium-0.1.0.zip">the Chromium ZIP</a>.</li>
             <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>, <code>brave://extensions</code>).</li>
             <li>Turn on <strong>Developer mode</strong>.</li>
-            <li>Choose <strong>Load unpacked</strong> and pick <code>apps/extension/dist/chrome</code>.</li>
+            <li>Choose <strong>Load unpacked</strong> and pick the extracted folder containing <code>manifest.json</code>.</li>
             <li>Open instagram.com. The extension routes supported pages to your inbox.</li>
           </ol>
           <p class="small muted">
@@ -57,10 +56,10 @@
         <div class="wrap">
           <h2>Firefox (desktop)</h2>
           <ol>
-            <li>Run <code>pnpm build</code>, then open <code>about:debugging#/runtime/this-firefox</code>.</li>
+            <li>Download and extract <a href="https://github.com/suhaankansra/directly/releases/download/extensions-v0.1.0/directly-firefox-unsigned-0.1.0.zip">the Firefox ZIP</a>, then open <code>about:debugging#/runtime/this-firefox</code>.</li>
             <li>Choose <strong>Load Temporary Add-on</strong> and select
-              <code>apps/extension/dist/firefox/manifest.json</code>.</li>
-            <li>Temporary add-ons are removed when Firefox quits; the signed build will be permanent.</li>
+              <code>manifest.json</code> in the extracted folder.</li>
+            <li>Temporary add-ons are removed when Firefox quits; permanent installation requires Mozilla signing. This release is unsigned.</li>
           </ol>
         </div>
       </section>
@@ -95,10 +94,9 @@
         <div class="wrap">
           <h2>Safari on macOS</h2>
           <ol>
-            <li>Build the Chrome target: <code>pnpm build:extension</code>.</li>
-            <li>Convert it: <code>xcrun safari-web-extension-converter apps/extension/dist/chrome</code>.</li>
-            <li>Open the generated Xcode project, run it once, then enable the extension in
-              <strong>Safari → Settings → Extensions</strong>.</li>
+            <li>Download and extract <a href="https://github.com/suhaankansra/directly/releases/download/extensions-v0.1.0/directly-safari-macos-unsigned.zip">the unsigned Safari Mac app</a>. This is a macOS app, not an iPhone app.</li>
+            <li>The app is not notarized and macOS may block it. For a locally signed build, download <a href="https://github.com/suhaankansra/directly/releases/download/extensions-v0.1.0/directly-safari-macos-xcode.zip">the Xcode project</a>, select your Apple team, and build/run it.</li>
+            <li>For unsigned development, enable <strong>Allow Unsigned Extensions</strong> in Safari’s developer settings. Open the app, then enable Directly in <strong>Safari → Settings → Extensions</strong> and allow access to Instagram.</li>
           </ol>
         </div>
       </section>
@@ -142,7 +140,7 @@
     <footer>
       <div class="wrap">
         <div class="footer-grid">
-          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Directly</a>
+          <a class="brand" href="index.html"><img src="assets/icon-192.png" width="28" height="28" alt="" style="border-radius:8px"> Directly</a>
           <div class="footer-links">
             <a href="features.html">Features</a>
             <a href="changelog.html">Changelog</a>

@@ -1,245 +1,31 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Directly — Instagram, DMs only</title>
-    <meta
-      name="description"
-      content="Directly opens Instagram straight into your DMs and removes the feed, Reels and Explore. Watch the reel a friend sent you — then stop."
-    />
-    <meta name="theme-color" content="#0a0a0d" />
-    <link rel="icon" href="assets/icon-192.png" />
-    <link rel="apple-touch-icon" href="assets/icon-192.png" />
-    <link rel="stylesheet" href="styles.css" />
-    <meta property="og:title" content="Directly — Instagram, DMs only" />
-    <meta property="og:description" content="Your messages, your people, and nothing to scroll." />
-    <meta property="og:type" content="website" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="wrap nav">
-        <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true"></span>
-          Directly
-        </a>
-        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
-        <nav class="nav-links" id="nav-links" aria-label="Main">
-          <a href="features.html">Features</a>
-          <a href="changelog.html">Changelog</a>
-          <a href="#get">Get it</a>
-          <a href="help.html">Help</a>
-          <a href="privacy.html">Privacy</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <span class="eyebrow">Free open-source beta · DMs only</span>
-            <h1>Instagram, with the scrolling removed.</h1>
-            <p class="lede">
-              Directly opens Instagram straight into your messages and takes away the feed, Reels and
-              Explore. You can still check activity, open a known profile, and watch the one reel a
-              friend sent you — but swipe up and nothing else happens.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#get">Get it for your device</a>
-              <a class="button button-ghost" href="#how">See what changes</a>
-            </div>
-            <p class="small muted" style="margin-top: 18px">
-              Independent from Instagram and Meta. Directly has no account system or service backend.
-            </p>
-          </div>
-
-          <div class="phone" aria-label="Illustrative Directly preview with fictional messages">
-            <div class="phone-screen">
-              <p class="small muted">Illustrative preview · fictional messages</p>
-              <div class="phone-top"><span>Example inbox</span><span class="dot" aria-hidden="true"></span></div>
-              <div class="phone-search" aria-hidden="true"></div>
-              <div class="msg-row"><span class="msg-avatar" aria-hidden="true"></span><span class="msg-lines"><i></i><i></i></span></div>
-              <div class="msg-row"><span class="msg-avatar" aria-hidden="true"></span><span class="msg-lines"><i></i><i></i></span></div>
-              <div class="msg-row"><span class="msg-avatar" aria-hidden="true"></span><span class="msg-lines"><i></i><i></i></span></div>
-              <p class="msg-bubble msg-out">Are we meeting at six?</p>
-              <p class="msg-bubble msg-in">Yes, see you there.</p>
-              <p class="msg-bubble msg-out">Great, thanks.</p>
-              <div class="phone-tabs" aria-hidden="true">
-                <span class="on"></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="what">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Messages at the center</h2>
-            <p>Everything below is the whole product. If it is not on this page, it is not in the app.</p>
-          </div>
-          <div class="two-col">
-            <div class="panel">
-              <h3><span class="pill-icon pill-good" aria-hidden="true">✓</span> What you keep</h3>
-              <ul class="checks">
-                <li>Your DM inbox, threads, notes and message requests</li>
-                <li>Sending text, photos, voice notes, stickers and reactions</li>
-                <li>Activity and supported Follow Back actions</li>
-                <li>Your own profile and supported profile links</li>
-                <li>One reel or post a friend sent, opened on its own</li>
-              </ul>
-            </div>
-            <div class="panel">
-              <h3><span class="pill-icon pill-bad" aria-hidden="true">✕</span> What is gone</h3>
-              <ul class="checks">
-                <li>The home feed</li>
-                <li>The Reels tab, and the next reel after this one</li>
-                <li>Explore, search results and suggested grids</li>
-                <li>Stories, unless you turn them back on</li>
-                <li>Any link in a DM that points into the above</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="how">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>How it works</h2>
-            <p>
-              Directly does not copy Instagram and does not touch your account. It shows you
-              Instagram's own pages, in your own browser or in a single web view on your phone, and
-              hides the parts that lead somewhere endless.
-            </p>
-          </div>
-          <div class="steps">
-            <div class="step">
-              <span class="step-num">1</span>
-              <h3>You sign in to Instagram</h3>
-              <p>Inside your browser or the app. We never see the password, and the session stays in the browser's own cookie store.</p>
-            </div>
-            <div class="step">
-              <span class="step-num">2</span>
-              <h3>It opens your DMs</h3>
-              <p>Every other entry point goes back to your inbox, with a short note explaining why.</p>
-            </div>
-            <div class="step">
-              <span class="step-num">3</span>
-              <h3>One item, then a full stop</h3>
-              <p>A reel a friend sent plays, loops and cannot scroll onward. Back returns you to the conversation.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="get">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Get it</h2>
-            <p id="detect-note">Pick your device. These downloads predate the current five-tab source update.</p>
-          </div>
-          <div class="install">
-            <article class="install-card" id="card-ios">
-              <span class="badge">Best for this device</span>
-              <h3>iPhone</h3>
-              <p>Native app build available to sideload. The iOS download is unsigned and needs your Apple development signing.</p>
-              <a class="button button-primary" href="https://github.com/suhaankansra/directly/releases/download/latest/directly-main-unsigned.ipa">Download iOS build</a>
-              <span class="status">See the install guide for signing. The current download predates the newer five-tab source.</span>
-            </article>
-            <article class="install-card" id="card-android">
-              <span class="badge">Best for this device</span>
-              <h3>Android</h3>
-              <p>Native app build available as an APK for sideloading.</p>
-              <a class="button button-primary" href="https://github.com/suhaankansra/directly/releases/download/latest/directly-main.apk">Download Android APK</a>
-              <span class="status">The current download predates the newer five-tab source.</span>
-            </article>
-            <article class="install-card" id="card-chrome">
-              <span class="badge">Best for this browser</span>
-              <h3>Chrome, Edge, Brave, Arc</h3>
-              <p>One extension for every Chromium browser, on Windows, macOS and Linux.</p>
-              <a class="button button-primary" href="help.html#chrome">Install unpacked</a>
-              <span class="status">Build the extension from source using the install guide.</span>
-            </article>
-            <article class="install-card" id="card-firefox">
-              <span class="badge">Best for this browser</span>
-              <h3>Firefox</h3>
-              <p>The same extension, built for Firefox on desktop.</p>
-              <a class="button button-primary" href="help.html#firefox">Install temporarily</a>
-              <span class="status">Firefox removes temporary add-ons when it quits.</span>
-            </article>
-            <article class="install-card" id="card-safari">
-              <span class="badge">Best for this browser</span>
-              <h3>Safari on Mac</h3>
-              <p>Convert the desktop extension with Apple's Safari Web Extension tool.</p>
-              <a class="button button-primary" href="help.html#safari">Build for Safari</a>
-              <span class="status">Requires macOS and Xcode.</span>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <div class="wrap">
-          <div class="section-head"><h2>Straight answers</h2></div>
-          <details>
-            <summary>Does this read my messages?</summary>
-            <p>
-              Directly does not read message text, passwords or cookies. It reads the signed-in
-              username from a profile link and uses page elements to apply route rules and show
-              controls. Settings and the remembered username stay on your device; there is no
-              Directly service backend or analytics.
-            </p>
-          </details>
-          <details>
-            <summary>Is this allowed?</summary>
-            <p>
-              Directly does not automate anything: you type every message yourself, and no
-              unofficial API is used. It does modify a page you are looking at, which is what
-              ad-blockers and reading modes have always done. Check Instagram's terms yourself — this
-              page is not legal advice.
-            </p>
-          </details>
-          <details>
-            <summary>What happens when Instagram changes?</summary>
-            <p>
-              Blocking fails closed: if a rule stops matching, you land in your inbox rather than the
-              feed. Cosmetic rules fail open, which is ugly but usable. Selector lists can be updated
-              as data, without a new version of the app.
-            </p>
-          </details>
-          <details>
-            <summary>Can I get the feed back for a minute?</summary>
-            <p>
-              That is the point of the product, so there is no switch for it. You can always open
-              Instagram in a normal browser window — Directly is not a lock on your account.
-            </p>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <div class="footer-grid">
-          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Directly</a>
-          <div class="footer-links">
-            <a href="features.html">Features</a>
-            <a href="changelog.html">Changelog</a>
-            <a href="help.html">Help</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="https://www.instagram.com/" rel="noreferrer" target="_blank">Instagram</a>
-          </div>
-        </div>
-        <p class="legal-note">
-          Directly is an independent project. It is not affiliated with, endorsed by, or sponsored by
-          Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc. This site sets no cookies
-          and runs no analytics.
-        </p>
-      </div>
-    </footer>
-
-    <script src="main.js"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directly — Keep the people. Lose the scroll.</title>
+<meta name="description" content="Instagram DMs, without the endless feed. Directly is a free, open-source app and browser extension built for your conversations.">
+<meta name="theme-color" content="#f6f5fa"><meta property="og:title" content="Directly — Keep the people. Lose the scroll."><meta property="og:description" content="Your Instagram conversations. A little more intention. A lot less scrolling."><meta property="og:type" content="website">
+<link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="index.html"><img src="assets/icon-192.png" width="34" height="34" alt="">Directly</a><button class="nav-toggle" id="nav-toggle" aria-controls="nav-links" aria-expanded="false">Menu</button><nav class="nav-links" id="nav-links" aria-label="Main"><a href="#experience">The idea</a><a href="#privacy">Privacy</a><a href="https://github.com/suhaankansra/directly">GitHub</a><a class="button small-button dark" href="#get">Get Directly</a></nav></div></header>
+<main id="main">
+<section class="hero container">
+<div class="hero-copy"><a class="release-tag" href="https://github.com/suhaankansra/directly/releases/tag/extensions-v0.1.0">Browser extensions 0.1.0 <span>Out now</span></a><h1>Keep the people.<br><em>Lose the scroll.</em></h1><p class="intro">You came to reply to a friend.<br>Not disappear into your feed.</p><p class="hero-description">Directly brings you straight to your Instagram DMs, with the distractions out of the way.</p><div class="actions"><a class="button primary" href="#get">Find your download</a><a class="text-link" href="#experience">Take a closer look</a></div><div class="hero-notes"><span>Free & open source</span><span>No subscription</span><span>MIT licensed</span></div></div>
+<div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-note"><span class="note-symbol">✓</span><div>A little less noise.<small>A little more connection.</small></div></div>
+<div class="phone"><div class="phone-top"><span>9:41</span><span class="island"></span><span aria-label="Full battery">▰</span></div><div class="inbox-heading"><div><span class="mini-label">DIRECTLY</span><h2>Your people.</h2></div><span class="compose" aria-hidden="true">＋</span></div><div class="demo-search">⌕ <span>Search conversations</span></div><div id="demo-stories" class="demo-stories" hidden><span>A</span><span>M</span><span>J</span><small>Stories enabled in this demo</small></div><div class="conversations"><div class="conversation"><span class="avatar peach">A</span><div><strong>Alex</strong><p>Coffee? Same place tomorrow ☕</p></div><small>2m</small></div><div class="conversation"><span class="avatar lilac">M</span><div><strong>Maya</strong><p>Sent you a reel. This is so us.</p></div><small>12m</small></div><div class="conversation"><span class="avatar sage">W</span><div><strong>Weekend people</strong><p>You: Okay, see you there!</p></div><small>1h</small></div><div class="conversation"><span class="avatar blue">J</span><div><strong>Jamie</strong><p>Liked your message</p></div><small>2h</small></div></div><div class="inbox-end"><span>You're here for each other.</span><small>No feed waiting underneath.</small></div><div class="demo-nav"><span class="selected">Inbox</span><span>Activity</span><span>Stories</span><span>More</span></div></div><div class="focus-preview"><div><span class="focus-icon" aria-hidden="true">◐</span><strong>Your focus, your rules</strong></div><label for="demo-toggle">Allow Stories <input type="checkbox" role="switch" id="demo-toggle"><span class="switch" aria-hidden="true"></span></label><p id="demo-status" aria-live="polite">Stories off. Just your conversations.</p></div><p class="demo-caption">Interactive illustration · fictional conversations</p></div>
+</section>
+<div class="platform-strip container"><span>A calmer corner of Instagram.</span><div>iPhone <i>/</i> Android <i>/</i> Chromium <i>/</i> Firefox <i>/</i> Safari</div></div>
+<section class="experience container" id="experience"><div class="section-heading"><span class="kicker">LESS APP. MORE LIFE.</span><h2>Stay in the conversation.<br>Leave the rabbit hole.</h2><p>You don’t have to leave your people to take back your attention.</p></div><div class="feature-grid"><article class="feature feature-wide"><div class="feature-copy"><span class="feature-label">THE PART YOU CAME FOR</span><h3>Your inbox.<br>Front and center.</h3><p>Open Directly and go straight to your conversations. Reply, make a plan, catch up. Then get on with your day.</p></div><div class="chat-art" aria-label="Illustrative conversation"><p>Walk in the park?</p><p>Already putting my shoes on.</p><span>That’s a better kind of screen time.</span></div></article><article class="feature"><span class="feature-label">A NATURAL STOPPING POINT</span><div class="reel-art" aria-hidden="true"><span>One shared reel</span><div>Ⅱ</div><small>Then back to your people.</small></div><h3>A reel, not a rabbit hole.</h3><p>Watch a reel a friend sent you. Directly blocks the route into an endless Reels feed.</p></article><article class="feature"><span class="feature-label">MAKE IT YOURS</span><div class="focus-art" aria-hidden="true"><div>Feed <span>Blocked</span></div><div>Explore <span>Blocked</span></div><div>Stories <span class="optional">Your choice</span></div></div><h3>Space for your boundaries.</h3><p>Feed and Explore stay out of the way. Turn optional Stories on when you want them.</p></article></div></section>
+<section class="privacy-section" id="privacy"><div class="container privacy-grid"><div><span class="kicker">YOUR CONVERSATIONS STAY YOURS</span><h2>A quieter app.<br>A smaller footprint.</h2><a class="text-link" href="privacy.html">Read our privacy policy</a></div><div class="privacy-list"><article><span>01</span><div><h3>No Directly account.</h3><p>Sign in on Instagram’s own pages. There’s no second account to create.</p></div></article><article><span>02</span><div><h3>No message collection.</h3><p>Directly’s code does not read message text, passwords, or cookies. Your settings stay on your device.</p></div></article><article><span>03</span><div><h3>Open by design.</h3><p>No Directly backend or analytics. The code is public under MIT, for anyone to inspect or improve.</p></div></article></div></div></section>
+<section class="downloads container" id="get"><div class="section-heading"><span class="kicker">A LITTLE MORE INTENTION</span><h2>Your people. Your platform.</h2><p id="detect-note">Choose where you want a little less scrolling.</p></div><div class="download-tabs" aria-label="Download categories"><button type="button" data-category="browser" aria-pressed="true">Browser extensions</button><button type="button" data-category="mobile" aria-pressed="false">Mobile apps</button></div><div class="download-grid" id="browser-downloads">
+<article class="download-card" id="card-chrome"><span class="badge">Suggested for your browser</span><span class="platform-icon" aria-hidden="true">◎</span><h3>Chromium</h3><p>Chrome, Edge, Brave & Arc.<br>One download, your browser.</p><a class="button dark" href="https://github.com/suhaankansra/directly/releases/download/extensions-v0.1.0/directly-chromium-0.1.0.zip">Download ZIP</a><a class="install-link" href="help.html#chrome">How to install</a><small>v0.1.0 · Desktop · Load unpacked</small></article>
+<article class="download-card" id="card-firefox"><span class="badge">Suggested for your browser</span><span class="platform-icon" aria-hidden="true">◉</span><h3>Firefox</h3><p>Your familiar browser.<br>A more focused Instagram.</p><a class="button dark" href="https://github.com/suhaankansra/directly/releases/download/extensions-v0.1.0/directly-firefox-unsigned-0.1.0.zip">Download ZIP</a><a class="install-link" href="help.html#firefox">How to install</a><small>v0.1.0 · Unsigned · Temporary install</small></article>
+<article class="download-card" id="card-safari"><span class="badge">Suggested for your browser</span><span class="platform-icon" aria-hidden="true">◈</span><h3>Safari</h3><p>Made for your Mac.<br>Apple Silicon and Intel.</p><a class="button dark" href="https://github.com/suhaankansra/directly/releases/download/extensions-v0.1.0/directly-safari-macos-unsigned.zip">Download Mac app</a><a class="install-link" href="help.html#safari">Developer setup guide</a><small>Unsigned · Not notarized · macOS only</small></article></div>
+<div class="download-grid mobile-grid" id="mobile-downloads" hidden><article class="download-card" id="card-ios"><span class="badge">Suggested for your device</span><span class="platform-icon" aria-hidden="true">▯</span><h3>iPhone</h3><p>An experimental native app. Requires signing with your own Apple team.</p><a class="button dark" href="https://github.com/suhaankansra/directly/releases/download/latest/directly-main-unsigned.ipa">Download unsigned IPA</a><a class="install-link" href="help.html#ios">Signing & installation</a><small>Earlier mobile build · Not on the App Store</small></article><article class="download-card" id="card-android"><span class="badge">Suggested for your device</span><span class="platform-icon" aria-hidden="true">▯</span><h3>Android</h3><p>Your conversations in a dedicated app. Install directly with the APK.</p><a class="button dark" href="https://github.com/suhaankansra/directly/releases/download/latest/directly-main.apk">Download Android APK</a><a class="install-link" href="help.html#android">How to sideload</a><small>Earlier mobile build · Not on Google Play</small></article></div><p class="download-note">Independent, experimental software. These are GitHub builds, not browser-store releases. Mobile downloads may lag behind the latest source. <a href="https://github.com/suhaankansra/directly/releases">All releases & checksums</a></p></section>
+<section class="faq container"><div><span class="kicker">GOOD QUESTIONS</span><h2>Before you jump in.</h2><a class="text-link" href="help.html">Visit the install guide</a></div><div><details><summary>Is Directly really free?</summary><p>Yes. The current app and extensions are free, with no subscription or paywall. The source is available under the MIT license.</p></details><details><summary>Is this an official Instagram app?</summary><p>No. Directly is an independent project, not affiliated with Instagram or Meta. It displays Instagram’s own pages and adds navigation restrictions and focus controls.</p></details><details><summary>Will I still be able to watch shared reels?</summary><p>Directly is designed to let you open a reel from a conversation while preventing onward Reels browsing. Instagram changes frequently; live signed-in behavior still needs testing across devices.</p></details><details><summary>Why do the downloads need extra setup?</summary><p>These releases are distributed through GitHub. Chromium loads unpacked, Firefox installs temporarily, and Safari’s unsigned Mac app requires developer setup. The iPhone build needs your own signing. Each download links to its installation guide.</p></details><details><summary>What if Instagram changes something?</summary><p>The interface may break when Instagram changes its pages. If your inbox becomes unusable, disable the extension and report the issue on GitHub without sharing private messages or credentials.</p></details></div></section>
+<section class="closing container"><img src="assets/icon-192.png" width="64" height="64" alt=""><h2>More “see you soon.”<br>Less “where did the hour go?”</h2><a class="button primary" href="#get">Get Directly</a><p>Free to use. Open to everyone.</p></section>
+</main><footer><div class="container"><div class="footer-top"><a class="brand" href="index.html"><img src="assets/icon-192.png" width="32" height="32" alt="">Directly</a><nav aria-label="Footer"><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="https://github.com/suhaankansra/directly/releases">Releases</a><a href="https://github.com/suhaankansra/directly">Source code</a><a href="https://github.com/suhaankansra/directly/blob/main/LICENSE">MIT license</a></nav></div><p>Made for conversations, not consumption.</p><div class="footer-bottom"><span>© 2026 Directly contributors</span><span>Independent from Instagram and Meta. No site cookies or analytics.</span></div></div></footer>
+<script src="main.js"></script><script src="landing.js"></script>
+</body></html>
