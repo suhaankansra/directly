@@ -86,7 +86,8 @@ function firefoxManifest() {
 function safariManifest() {
   return {
     ...baseManifest(),
-    background: { scripts: ['background.js'], persistent: false },
+    background: { scripts: ['background.js'] },
+    options_ui: { page: 'popup.html' },
   };
 }
 
