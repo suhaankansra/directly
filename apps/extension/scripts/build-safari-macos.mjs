@@ -11,7 +11,7 @@ const tool = ['safari-web-extension-packager', 'safari-web-extension-converter']
 if (!tool) throw new Error('Full Xcode is required to build the Safari Mac app.');
 execFileSync('xcrun', [tool, path.join(dist, 'safari'), '--project-location', projectDir,
   '--app-name', 'Directly', '--bundle-identifier', 'com.directly.safari',
-  '--macos-only', '--no-open', '--no-prompt', '--force'], { stdio: 'inherit' });
+  '--macos-only', '--swift', '--copy-resources', '--no-open', '--no-prompt', '--force'], { stdio: 'inherit' });
 async function findProject(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;

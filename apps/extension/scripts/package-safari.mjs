@@ -12,7 +12,7 @@ if (!tool) {
   const result = spawnSync('xcrun', [tool,
     fileURLToPath(new URL('../dist/safari/', import.meta.url)),
     '--project-location', fileURLToPath(new URL('../dist/safari-project/', import.meta.url)),
-    '--app-name', 'Directly', '--bundle-identifier', 'com.directly.safari', '--no-open',
+    '--app-name', 'Directly', '--bundle-identifier', 'com.directly.safari', '--swift', '--copy-resources', '--no-open',
   ], { stdio: 'inherit' });
   process.exitCode = result.status ?? 1;
 }
