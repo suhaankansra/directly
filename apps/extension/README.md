@@ -16,6 +16,20 @@ Bundles: `apps/extension/dist/chrome`, `dist/firefox`, and `dist/safari`.
 Shareable ZIPs and these instructions: `apps/extension/dist/beta`.
 Each ZIP contains its manifest at the root and includes the MIT license.
 
+## Firefox alpha
+
+Build a separate Firefox alpha package with:
+
+```sh
+pnpm --filter @directly/extension package:firefox:alpha
+```
+
+The unsigned ZIP is `apps/extension/dist/alpha/directly-firefox-alpha.zip`. The
+alpha has its own add-on ID and settings. Disable your regular Directly build
+before testing the alpha in the same profile. On Firefox desktop, open
+`about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and
+select the ZIP. Firefox removes it on restart.
+
 ## Chromium (Chrome, Edge, Brave, Arc)
 
 Extract `directly-chromium-beta.zip`. Open your browser's extensions page

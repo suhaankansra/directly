@@ -54,13 +54,14 @@
 
       <section id="firefox">
         <div class="wrap">
-          <h2>Firefox (desktop)</h2>
+          <h2>Firefox alpha (desktop)</h2>
+          <p>Try Directly in Firefox 121 or newer. The alpha is unsigned and Firefox removes it on restart.</p>
           <ol>
-            <li>Download and extract <a href="https://github.com/suhaankansra/directly/releases/download/extensions-v0.1.0/directly-firefox-unsigned-0.1.0.zip">the Firefox ZIP</a>, then open <code>about:debugging#/runtime/this-firefox</code>.</li>
-            <li>Choose <strong>Load Temporary Add-on</strong> and select
-              <code>manifest.json</code> in the extracted folder.</li>
-            <li>Temporary add-ons are removed when Firefox quits; permanent installation requires Mozilla signing. This release is unsigned.</li>
+            <li>Download <a href="https://github.com/suhaankansra/directly/releases/download/firefox-alpha-v0.1.0/directly-firefox-alpha.zip">the Firefox alpha ZIP</a>. Disable any other Directly build in <code>about:addons</code>.</li>
+            <li>Open <code>about:debugging#/runtime/this-firefox</code>, choose <strong>Load Temporary Add-on</strong>, and select the ZIP.</li>
+            <li>Open Directly from the Extensions menu and choose <strong>Open chats</strong>. Reload any open Instagram tabs.</li>
           </ol>
+          <p><a href="https://github.com/suhaankansra/directly/issues/new">Report an issue</a> with your Firefox version and the steps to reproduce it. Leave out your account details and messages.</p>
         </div>
       </section>
 

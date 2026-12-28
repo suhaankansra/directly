@@ -90,6 +90,9 @@ pnpm build:extension
 # Firefox: about:debugging → Load Temporary Add-on → apps/extension/dist/firefox/manifest.json
 ```
 
+Build a separately identified Firefox alpha ZIP for temporary testing with
+`pnpm --filter @directly/extension package:firefox:alpha`.
+
 ### Website
 
 ```bash

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { useColors, type Palette, radius, spacing } from '../theme';
 import { Glass } from './Glass';
@@ -10,6 +10,7 @@ type Props = {
 };
 
 const IOS = Platform.OS === 'ios';
+const icon = require('../../assets/icon.png');
 
 /**
  * The surface shown while Instagram loads.
@@ -105,22 +106,21 @@ export function LoadingSurface({ visible }: Props) {
       style={[styles.root, { opacity: fade }]}
       pointerEvents={visible ? 'auto' : 'none'}
       accessibilityRole="progressbar"
-      accessibilityLabel="Loading"
+      accessibilityLabel="Loading Directly"
     >
       {IOS ? (
         <View style={styles.card}>
           <Glass cornerRadius={28} style={styles.glass}>
             <Animated.View style={[styles.sweep, { transform: [{ translateX: sweepX }] }]} pointerEvents="none" />
-            <Animated.View
-              style={[styles.mark, { transform: [{ scale: markScale }], opacity: markOpacity }]}
-              pointerEvents="none"
-            />
+            <Animated.View style={{ transform: [{ scale: markScale }], opacity: markOpacity }} pointerEvents="none">
+              <Image source={icon} style={styles.mark} />
+            </Animated.View>
             <Text style={styles.iosLabel}>Directly</Text>
           </Glass>
         </View>
       ) : (
         <View style={styles.androidBody}>
-          <Animated.View style={[styles.mark, { transform: [{ scale: markScale }], opacity: markOpacity }]} />
+          <Image source={icon} style={styles.mark} />
           <ActivityIndicator size={26} color={colors.accent} style={styles.androidSpinner} />
           <Text style={styles.androidLabel}>Loading</Text>
         </View>
@@ -153,7 +153,8 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     shadowOffset: { width: 0, height: 18 },
   },
   glass: {
-    height: 150,
+    minHeight: 150,
+    padding: spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.md,
@@ -171,9 +172,6 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 16,
-    backgroundColor: colors.accentSoft,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(108,92,231,0.65)',
   },
   iosLabel: {
     color: colors.text,

@@ -1,5 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react-native-webview';
 import {
   INBOX_PATH,
@@ -25,7 +25,7 @@ import {
 } from '../lib/bridge';
 import { logEvent, shortUrl } from '../lib/diagnostics';
 import { inpageScript } from '../lib/injectedScript';
-import { colors } from '../theme';
+import { spacing, useColors, type Palette } from '../theme';
 import { LoadingSurface } from './LoadingSurface';
 
 export type IgWebViewHandle = {
@@ -125,6 +125,7 @@ export const IgWebView = forwardRef<IgWebViewHandle, Props>(function IgWebView(
   // Instagram paints its own logo before its app hydrates. Our surface has to be
   // on top of that from the first frame.
   const [loading, setLoading] = useState(true);
+  const styles = makeStyles(useColors());
 
   useEffect(() => {
     settingsRef.current = settings;
@@ -331,11 +332,24 @@ export const IgWebView = forwardRef<IgWebViewHandle, Props>(function IgWebView(
           onLoadingChange(false);
           setLoading(false);
         }}
-        // A failed load used to show as a blank surface and nothing else. The
-        // text is the platform's, never page content.
         onError={(event) => {
           logEvent('load-error', (event.nativeEvent.description || '').slice(0, 80));
         }}
+        renderLoading={() => <View />}
+        renderError={() => (
+          <View style={[StyleSheet.absoluteFill, styles.loadError]}>
+            <Text accessibilityRole="header" style={styles.errorTitle}>Couldn’t open Instagram</Text>
+            <Text style={styles.errorDetail}>Check your connection and try again.</Text>
+            <Pressable
+              accessibilityRole="button"
+              android_ripple={{ color: 'rgba(255,255,255,0.2)' }}
+              onPress={() => webRef.current?.reload()}
+              style={({ pressed }) => [styles.retry, pressed && styles.pressed]}
+            >
+              <Text style={styles.retryText}>Try again</Text>
+            </Pressable>
+          </View>
+        )}
         onNavigationStateChange={(nav) => {
           if (!nav.loading && nav.url?.includes('instagram.com')) {
             // React Native has no complete URL polyfill; the shared normaliser is
@@ -358,14 +372,27 @@ export const IgWebView = forwardRef<IgWebViewHandle, Props>(function IgWebView(
         setSupportMultipleWindows={false}
         javaScriptEnabled
         domStorageEnabled
-        style={styles.webview}        containerStyle={styles.webview}
+        style={styles.webview}
+        containerStyle={styles.webview}
       />
       <LoadingSurface visible={loading} />
     </View>
   );
 });
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   webview: { flex: 1, backgroundColor: colors.bg },
+  loadError: {
+    backgroundColor: colors.bg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.xl,
+    gap: spacing.md,
+  },
+  errorTitle: { color: colors.text, fontSize: 22, fontWeight: '600', textAlign: 'center' },
+  errorDetail: { color: colors.muted, fontSize: 16, textAlign: 'center' },
+  retry: { backgroundColor: '#5842c4', borderRadius: Platform.OS === 'ios' ? 12 : 24, minHeight: 48, paddingHorizontal: 24, paddingVertical: 12, justifyContent: 'center', overflow: 'hidden' },
+  retryText: { color: '#fff', fontSize: 16, fontWeight: '600', textAlign: 'center' },
+  pressed: { opacity: 0.8 },
 });
